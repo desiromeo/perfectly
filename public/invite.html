@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Votre invitation</title><link rel="stylesheet" href="/css/simple.css"></head>
+<body><main class="w">
+<section class="card event"><p class="muted">INVITATION</p><h1 id="names"></h1><p id="date"></p><p id="place"></p><button class="btn sm" id="cal" hidden>Ajouter au calendrier</button></section>
+
+<section id="s1" class="card"><h2>Confirmez votre identité</h2>
+  <label>Votre nom<input id="name" maxlength="60" autocomplete="name"></label>
+  <label>Votre numéro<div class="ph"><span>+243</span><input id="phone" type="tel" inputmode="numeric" maxlength="18" autocomplete="tel-national"></div></label>
+  <p class="err" id="e1"></p><button class="btn" id="b1">Continuer</button></section>
+
+<section id="s0" class="card" hidden><h2>Nous ne vous trouvons pas</h2><p>Vous n'êtes pas encore dans la liste. Contactez l'organisateur sur WhatsApp pour vous identifier.</p><a class="btn" id="wa" target="_blank" rel="noopener">Contacter l'organisateur</a></section>
+
+<section id="s2" class="card" hidden><h2 id="hello"></h2><p class="muted" id="where"></p>
+  <h3>Vous venez comment ?</h3><div class="opts one" id="modes"></div>
+  <div id="kidsBox" hidden><h3>Votre famille</h3><div class="opts"><button class="o" data-k="0">Adultes</button><button class="o" data-k="1">Avec enfants</button></div></div>
+  <div id="adBox" hidden><h3>Combien d'adultes ?</h3><div class="opts"><button class="o" data-a="1">1 adulte</button><button class="o" data-a="2">2 adultes</button></div></div>
+  <p class="err" id="e2"></p><button class="btn" id="b2">Suivant</button></section>
+
+<section id="s3" class="card" hidden><h2>Votre buffet</h2>
+  <h3>Boissons <span id="cnt">0/3</span></h3><div class="opts" id="drinks"></div><button class="o full" id="dSur">Surprenez-moi</button>
+  <h3>Repas</h3><div class="opts" id="meals"></div>
+  <div id="tr" hidden><h4>Traditionnel</h4><div class="opts" id="trd"></div></div><div id="ex" hidden><h4>Extérieur</h4><div class="opts" id="ext"></div></div>
+  <p class="err" id="e3"></p><button class="btn" id="b3">Créer mon ticket</button><button class="btn alt" id="back3">Retour</button></section>
+
+<section id="s4" class="card" hidden><h2>Votre ticket est prêt</h2>
+  <dl id="sum"></dl><p class="code" id="code"></p><p class="muted">Ce code figure aussi sur le PDF. Présentez le QR code à l'entrée.</p>
+  <p class="err" id="e4"></p><button class="btn" id="pdf">Télécharger le PDF</button></section>
+</main><script src="/js/invite.js"></script></body></html>

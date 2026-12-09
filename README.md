@@ -1,0 +1,1 @@
+la meilleur version de l etape 2 et faire quelque revision de correction de sertin bug, ( suprimer une table, le mode strict sur les client qui entre pas bien sont : kandolo, kadolo mais ke numero valide

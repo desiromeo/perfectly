@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Administration</title><link rel="stylesheet" href="/admin/admin.css"></head>
+<body>
+<div id="toasts"></div>
+<main id="login"><h1>Administration</h1>
+  <input id="u" placeholder="Utilisateur" autocomplete="username"><input id="p" type="password" placeholder="Mot de passe" autocomplete="current-password">
+  <button id="go">Connexion</button></main>
+<main id="app" hidden>
+  <header><b>Mariage</b><span id="who"></span><button id="out" class="ghost">Quitter</button></header>
+  <section id="stats" class="stats"></section>
+  <nav id="nav"></nav>
+  <div id="view"></div>
+</main>
+<script src="/admin/admin.js"></script></body></html>

@@ -1,0 +1,10 @@
+const crypto = require('crypto');
+const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+const normPhone = (p) => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('243')) d = d.slice(3); d = d.replace(/^0/, ''); return d.length === 9 ? '+243' + d : null; };
+const nameOk = (a, b) => { a = norm(a); b = norm(b); return a.length >= 2 && (a === b || (a.length >= 3 && b.includes(a)) || (b.length >= 3 && a.includes(b))); };
+const mac = (s) => crypto.createHmac('sha256', process.env.QR_SECRET || 'dev-secret').update(s).digest('hex').slice(0, 32);
+const makeProof = (id) => { const exp = Date.now() + 2 * 3600e3; return `${exp}.${mac(id + exp)}`; };
+const okProof = (id, p = '') => { const [exp, m] = String(p).split('.'); return !!m && +exp > Date.now() && m.length === 32 && crypto.timingSafeEqual(Buffer.from(m), Buffer.from(mac(id + exp))); };
+const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const makeCode = () => Array.from(crypto.randomBytes(12), (b) => ALPHA[b % 32]).join('').replace(/(.{4})(.{4})(.{4})/, '$1-$2-$3');
+module.exports = { norm, normPhone, nameOk, makeProof, okProof, makeCode };
